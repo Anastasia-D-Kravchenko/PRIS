@@ -1,0 +1,42 @@
+======================================================================
+DATABASE REQUIREMENTS: PROPERTY RENTAL INSPECTION SYSTEM (PRIS)
+======================================================================
+
+1. SYSTEM OVERVIEW
+The system oversees and records the planning, execution, and monitoring 
+of rental property inspections for a property management company.
+
+2. CORE ENTITIES & ATTRIBUTES
+- PROPERTY: Tracks street address (linked to Address table), building type 
+  (e.g., single-family, condo), and year of construction.
+- UNIT: Belongs to a single property and tracks unit numbers (e.g., 101, B), 
+  bedroom/bathroom counts, and rental status (occupied/vacant).
+- TENANT: Maintains unique IDs, names, contact details, and lease 
+  information.
+- INSPECTOR: Staff members with unique IDs, names, specialties, and 
+  contact details.
+- INSPECTION TYPE: Defines categories like 'Move-In', 'Quarterly', or 
+  'Move-Out'.
+- CHECKLIST ITEM: Individual items (e.g., 'Smoke Detector Functionality') 
+  with suggested rating scales.
+
+3. PROCESS & DOCUMENTATION
+- SCHEDULED INSPECTION: Connects a single unit to a single inspector with 
+  a specific status (Scheduled, Completed, Canceled) and time.
+- INSPECTION REPORT: Produced after completion; tracks the overall property 
+  condition and finding summaries.
+- CHECKLIST RESPONSE: Documents specific ratings (1-5), notes, and status 
+  (Pass/Fail/Maintenance) for each checklist item.
+- PHOTO/DOCUMENT: Visual proof (file path) linked to specific finding 
+  responses.
+
+4. MAINTENANCE TRACKING
+- MAINTENANCE REQUEST: Logs issues with priority (Urgent/Routine) and status 
+  (Open/Closed). Requests are associated with a single unit and 
+  optionally an inspection report.
+- REPAIR VENDOR: External businesses (e.g., Plumbing, HVAC) assigned to 
+  complete maintenance tasks.
+
+5. BUSINESS LOGIC REQUIREMENTS
+- Cursors: Used to process high-priority maintenance budget reports.
+- Triggers: Automatic unit status updates and double-booking prevention.
